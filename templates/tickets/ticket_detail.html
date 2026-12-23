@@ -11,6 +11,9 @@
         <p><strong>Created:</strong> {{ ticket.created_at|date:"d M Y" }}</p>
 
         <a class="btn btn-secondary" href="{% url 'ticket_list' %}">Back to list</a>
+        {% if user == ticket.reporter %}
+        <a class="btn btn-primary" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
